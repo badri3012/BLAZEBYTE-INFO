@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRouter } from '../../router/Router';
+import { LIVE_BOOKING_DEMO_URL } from '../../config/contactConfig';
 import GenerativeVisual from './GenerativeVisual';
 import './Hero.css';
 
@@ -29,42 +30,42 @@ const Hero = () => {
           </div>
 
           <h1 className="hero-headline">
-            WE BUILD<br />
-            DIGITAL EXPERIENCES<br />
-            THAT MOVE<br />
-            <span className="headline-accent">BUSINESSES FORWARD.</span>
+            WEB PLATFORMS &amp;<br />
+            BOOKING SYSTEMS<br />
+            <span className="headline-accent">ENGINEERED FOR REVENUE.</span>
           </h1>
 
           <p className="hero-paragraph">
-            BlazeByte Studio designs and develops premium websites, digital products and intelligent business systems for ambitious brands.
+            BlazeByte Studio builds custom websites, mobile booking flows, and WhatsApp automation for ambitious brands across India &amp; the UAE — launched in days, not months.
           </p>
 
           <div className="hero-actions">
             <a
-              href="/work"
-              className="btn-primary"
-              onClick={(e) => handleNav(e, '/work')}
-            >
-              EXPLORE OUR WORK <ArrowRight size={18} />
-            </a>
-            <a
               href="/contact"
-              className="btn-secondary"
+              className="btn-primary"
               onClick={(e) => handleNav(e, '/contact')}
             >
               START A PROJECT <ArrowUpRight size={18} />
+            </a>
+            <a
+              href={LIVE_BOOKING_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              LIVE BOOKING DEMO <ArrowRight size={18} />
             </a>
           </div>
 
           <div className="hero-stats">
             <div className="stat-item">
-              <span className="stat-num">100%</span>
-              <span className="stat-label">Custom Architecture</span>
+              <span className="stat-num">4–7 Days</span>
+              <span className="stat-label">Rapid Production Delivery</span>
             </div>
             <div className="stat-divider"></div>
             <div className="stat-item">
-              <span className="stat-num">Coimbatore</span>
-              <span className="stat-label">Studio Location, India</span>
+              <span className="stat-num">India &amp; UAE</span>
+              <span className="stat-label">Coimbatore HQ • Global Clients</span>
             </div>
           </div>
         </motion.div>
@@ -78,10 +79,6 @@ const Hero = () => {
         >
           <div className="visual-card-wrapper">
             <GenerativeVisual />
-            <div className="visual-caption">
-              <span className="caption-dot"></span>
-              <span>GENERATIVE ARCHITECTURAL OBJECT // 01</span>
-            </div>
           </div>
         </motion.div>
       </div>

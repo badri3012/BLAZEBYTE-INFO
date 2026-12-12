@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import Hero from '../components/Hero/Hero';
 import Portfolio from '../components/Portfolio/Portfolio';
 import Services from '../components/Services/Services';
 import About from '../components/About/About';
 import Engine from '../components/Engine/Engine';
 import { useRouter } from '../router/Router';
+import { STUDIO_WHATSAPP_URL } from '../config/contactConfig';
 
 const Home = () => {
   const { navigate } = useRouter();
@@ -37,13 +38,24 @@ const Home = () => {
             <p className="section-subtitle" style={{ margin: '0 auto 2.5rem auto' }}>
               Let’s discuss your objectives, technical requirements, and strategic deliverables. We build digital experiences engineered for growth.
             </p>
-            <button
-              className="btn-primary"
-              style={{ fontSize: '0.9rem', padding: '14px 32px' }}
-              onClick={() => navigate('/contact')}
-            >
-              START A PROJECT <ArrowUpRight size={18} />
-            </button>
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+              <button
+                className="btn-primary"
+                style={{ fontSize: '0.9rem', padding: '14px 32px' }}
+                onClick={() => navigate('/contact')}
+              >
+                START A PROJECT <ArrowUpRight size={18} />
+              </button>
+              <a
+                href={STUDIO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                style={{ fontSize: '0.9rem', padding: '14px 28px' }}
+              >
+                <MessageCircle size={17} /> WhatsApp Studio
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>

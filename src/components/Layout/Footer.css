@@ -72,10 +72,29 @@
   color: var(--accent-primary);
 }
 
-.footer-email a {
-  font-size: 1.05rem;
+.footer-whatsapp {
+  margin-bottom: 0.65rem;
+}
+
+.footer-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-whatsapp-link:hover {
+  color: #128c7e;
+}
+
+.footer-email a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.2s ease;
 }

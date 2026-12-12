@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, MessageCircle } from 'lucide-react';
 import { useRouter } from '../../router/Router';
+import { STUDIO_WHATSAPP_URL, STUDIO_EMAIL } from '../../config/contactConfig';
 import './Footer.css';
 
 const Footer = () => {
@@ -48,8 +49,18 @@ const Footer = () => {
           {/* Info Col */}
           <div className="footer-col info-col">
             <h4 className="footer-heading">DIRECT CHANNEL</h4>
+            <p className="footer-whatsapp">
+              <a
+                href={STUDIO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-whatsapp-link"
+              >
+                <MessageCircle size={16} /> WhatsApp Studio
+              </a>
+            </p>
             <p className="footer-email">
-              <a href="mailto:blazebytestudio7@gmail.com">blazebytestudio7@gmail.com</a>
+              <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
             </p>
 
             <h4 className="footer-heading mt-4">STUDIO LOCATION</h4>

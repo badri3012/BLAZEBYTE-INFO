@@ -5,6 +5,7 @@ import Preloader from './components/Preloader/Preloader';
 import ParticleBackground from './components/Background/ParticleBackground';
 import Navbar from './components/Layout/Navbar';
 import Footer from './components/Layout/Footer';
+import WhatsAppButton from './components/Layout/WhatsAppButton';
 import PageTransition from './components/Layout/PageTransition';
 
 import Home from './pages/Home';
@@ -63,6 +64,7 @@ function MainContent() {
         </AnimatePresence>
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

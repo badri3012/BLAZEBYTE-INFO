@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useRouter } from '../../router/Router';
+import { STUDIO_WHATSAPP_URL, STUDIO_EMAIL } from '../../config/contactConfig';
 import './Navbar.css';
 
 const navLinks = [
@@ -91,6 +92,14 @@ const Navbar = () => {
           {/* Right Action */}
           <div className="navbar-actions desktop-only">
             <a
+              href={STUDIO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-nav-whatsapp"
+            >
+              <MessageCircle size={15} /> WhatsApp Studio
+            </a>
+            <a
               href="/contact"
               className={`btn-nav-cta ${currentPath === '/contact' ? 'active-cta' : ''}`}
               onClick={(e) => handleNavClick(e, '/contact')}
@@ -143,8 +152,16 @@ const Navbar = () => {
                 >
                   START A PROJECT <ArrowUpRight size={18} />
                 </a>
+                <a
+                  href={STUDIO_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary mobile-cta-btn"
+                >
+                  <MessageCircle size={17} /> WHATSAPP STUDIO
+                </a>
                 <div className="mobile-contact-info">
-                  <p>blazebytestudio7@gmail.com</p>
+                  <p>{STUDIO_EMAIL}</p>
                   <p>Coimbatore, Tamil Nadu, India</p>
                 </div>
               </div>

@@ -24,14 +24,14 @@ const projects = [
   {
     id: '02',
     title: 'VITAGOLD KITCHEN',
-    category: 'Hospitality Digital Experience',
+    category: 'Luxury Catering • Dynamic Quote Calculator & Corporate Order Portal',
     filterCategory: 'HOSPITALITY',
     location: 'West Africa',
-    tags: ['Hospitality', 'Web Experience', 'Menu System'],
-    description: 'A modern dining digital showcase built with elegant visual presentation, interactive menu systems, and seamless reservation booking.',
+    tags: ['Luxury Catering', 'Quote Calculator', 'Corporate Portal'],
+    description: 'Dynamic Quote Calculator & Corporate Order Portal built to capture corporate catering accounts, package tiers, and instant event inquiries.',
     image: '/proj_restaurant.png',
-    overview: 'VitaGold Kitchen needed a digital presence that matched their culinary quality. We designed an editorial hospitality platform showcasing chef specials and online table bookings.',
-    services: ['HOSPITALITY WEB DEV', 'MENU SYSTEM', 'RESERVATION FLOW', 'UI/UX'],
+    overview: 'VitaGold Kitchen needed a digital presence that matched their culinary quality. We designed an editorial hospitality platform showcasing package tiers, dynamic quote calculators, and corporate order workflows.',
+    services: ['LUXURY CATERING WEB', 'QUOTE CALCULATOR', 'CORPORATE PORTAL', 'UI/UX'],
     status: 'CASE STUDY',
     type: 'case-study',
     urlVerified: false,
@@ -40,14 +40,14 @@ const projects = [
   {
     id: '03',
     title: 'THE CATFISH GRILL',
-    category: 'Restaurant Digital Experience',
+    category: 'Hospitality • Instant WhatsApp Table Booking & Interactive Menu',
     filterCategory: 'HOSPITALITY',
     location: 'Ghana',
-    tags: ['Restaurant', 'Brand Experience', 'UI/UX'],
-    description: 'A vibrant grill and restaurant web platform crafted to showcase specialized seafood dining, location details, and order channels.',
+    tags: ['Hospitality', 'WhatsApp Booking', 'Interactive Menu'],
+    description: 'Instant WhatsApp Table Booking & Interactive Menu engineered to showcase specialized seafood dining, mobile ordering, and frictionless reservations.',
     image: '/proj_branding.png',
-    overview: 'The Catfish Grill required a bold, appetite-focused digital platform. We designed an interactive food showcase with mobile-first menu navigation and social integrations.',
-    services: ['RESTAURANT WEB DEV', 'BRANDING', 'MOBILE UI/UX', 'ORDER SYSTEMS'],
+    overview: 'The Catfish Grill required a bold, appetite-focused digital platform. We designed an interactive food showcase with mobile-first menu navigation and instant WhatsApp table booking.',
+    services: ['RESTAURANT WEB DEV', 'WHATSAPP BOOKING', 'INTERACTIVE MENU', 'MOBILE UI/UX'],
     status: 'LIVE PROJECT',
     type: 'live',
     urlVerified: true,
@@ -132,6 +132,22 @@ const projects = [
     type: 'concept',
     urlVerified: true,
     link: 'https://blazebyte-realty.vercel.app/'
+  },
+  {
+    id: '09',
+    title: 'SANVI BEAUTY ACADEMY',
+    category: 'Wellness & Education • Automated Lead Routing & Enrollment Portal',
+    filterCategory: 'DIGITAL EXPERIENCES',
+    location: 'Coimbatore, India',
+    tags: ['Wellness & Education', 'Lead Routing', 'Enrollment Portal'],
+    description: 'Automated Lead Routing & Enrollment Portal engineered to streamline course discovery, fee clarity, and instant student admission inquiries.',
+    image: '/proj_ai.png',
+    overview: 'Sanvi Beauty Academy needed a structured digital admissions system to replace manual inquiry handling. We built a high-converting enrollment portal with automated lead routing and program breakdowns.',
+    services: ['ENROLLMENT PORTAL', 'AUTOMATED LEAD ROUTING', 'COURSE ARCHITECTURE', 'UI/UX'],
+    status: 'CASE STUDY',
+    type: 'case-study',
+    urlVerified: false,
+    link: null
   }
 ];
 
@@ -165,8 +181,11 @@ const Portfolio = ({ preview = false }) => {
     };
   }, [selectedProject]);
 
+  const previewIds = ['03', '02', '09'];
   const displayedProjects = preview
-    ? projects.filter((p) => ['01', '03', '06'].includes(p.id))
+    ? previewIds
+        .map((id) => projects.find((p) => p.id === id))
+        .filter(Boolean)
     : activeCategory === 'ALL'
     ? projects
     : projects.filter((p) => p.filterCategory === activeCategory);
@@ -223,7 +242,9 @@ const Portfolio = ({ preview = false }) => {
                   loading="lazy"
                 />
                 <div className="project-overlay"></div>
-                <div className="project-num-badge">{project.id}</div>
+                <div className="project-num-badge">
+                  {preview ? String(index + 1).padStart(2, '0') : project.id}
+                </div>
               </div>
 
               {/* Project Meta */}

@@ -31,14 +31,14 @@ const steps = [
   },
   {
     num: '05',
-    title: 'REVIEW',
-    description: 'Rigorously test across devices, refine interactions, optimize speed and validate functionality.',
+    title: 'LAUNCH',
+    description: 'Deploy to edge infrastructure, connect WhatsApp/CRM webhooks, and verify speed.',
     icon: <ShieldCheck size={20} aria-hidden="true" />,
   },
   {
     num: '06',
-    title: 'LAUNCH',
-    description: 'Deploy to high-performance production infrastructure, hand over assets and provide ongoing support.',
+    title: 'SCALE',
+    description: 'Monitor conversions, refine lead capture, and support ongoing growth.',
     icon: <ArrowUpRight size={20} aria-hidden="true" />,
   },
 ];
@@ -57,7 +57,9 @@ const Engine = ({ preview = false }) => {
           </div>
           <h2 className="section-title">THE BLAZEBYTE ENGINE</h2>
           <p className="section-subtitle">
-            A disciplined six-stage methodology engineered to deliver technical precision, clear commercial direction, and reliable project execution.
+            {preview
+              ? 'A disciplined four-stage execution engine engineered to deliver technical precision, clear commercial direction, and reliable project execution.'
+              : 'A disciplined six-stage methodology engineered to deliver technical precision, clear commercial direction, and reliable project execution.'}
           </p>
         </div>
 
