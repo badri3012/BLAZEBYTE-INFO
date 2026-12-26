@@ -106,7 +106,7 @@ function MainContent() {
             {renderPage()}
           </PageTransition>
         </AnimatePresence>
-      {!loading && <AnalyticsChoice />}
+      <AnalyticsChoice />
       </main>
       <Footer />
       <WhatsAppButton />
