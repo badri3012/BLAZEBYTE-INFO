@@ -15,22 +15,21 @@ import StudioPage from './pages/StudioPage';
 import ProcessPage from './pages/ProcessPage';
 import ContactPage from './pages/ContactPage';
 
-const titleMap = {
-  '/': 'BlazeByte Studio — Digital Experiences • Technology • Growth',
-  '/work': 'Work & Selected Projects — BlazeByte Studio',
-  '/capabilities': 'Capabilities & Technical Architecture — BlazeByte Studio',
-  '/studio': 'Studio, Team & Registered Enterprise — BlazeByte Studio',
-  '/process': 'The BlazeByte Engine Methodology — BlazeByte Studio',
-  '/contact': 'Start a Project & Contact — BlazeByte Studio',
-};
+import pages from './seo.json';
 
 function MainContent() {
   const { currentPath } = useRouter();
 
-  // Dynamic document title update
   useEffect(() => {
-    const matchedTitle = titleMap[currentPath] || 'BlazeByte Studio — Digital Experiences • Technology • Growth';
-    document.title = matchedTitle;
+    const path = Object.hasOwn(pages, currentPath) ? currentPath : '/';
+    const [title, description] = pages[path];
+    const url = 'https://www.blazebyte.info' + path;
+    document.title = title;
+    document.querySelector('link[rel="canonical"]').href = url;
+    for (const [key, value] of Object.entries({title, description, url})) {
+      document.querySelectorAll(`meta[name="${key}"], meta[property="og:${key}"], meta[property="twitter:${key}"]`)
+        .forEach(tag => { tag.content = value });
+    }
   }, [currentPath]);
 
   const renderPage = () => {
