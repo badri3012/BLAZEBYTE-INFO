@@ -17,6 +17,51 @@ import ContactPage from './pages/ContactPage';
 
 import pages from './seo.json';
 
+const analyticsId = 'G-L3BM6H7J21';
+const consentKey = 'bb-info-analytics';
+function AnalyticsChoice() {
+  const [choice, setChoice] = useState(() => {
+    try { return localStorage.getItem(consentKey); } catch { return null; }
+  });
+  const [open, setOpen] = useState(!choice);
+  useEffect(() => {
+    if (choice !== 'allow' || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', analyticsId, {
+      allow_google_signals: false, allow_ad_personalization_signals: false
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+    document.head.appendChild(script);
+  }, [choice]);
+
+  function choose(value) {
+    try { localStorage.setItem(consentKey, value); } catch { /* Session only */ }
+    setOpen(false);
+    setChoice(value);
+    if (value === 'deny' && window.gtag) {
+      window['ga-disable-' + analyticsId] = true;
+      window.gtag('consent', 'update', {analytics_storage: 'denied'});
+      window.location.reload();
+    }
+  }
+  const button = { background: '#fff', color: '#14202a', border: '1px solid #555', borderRadius: 6, padding: '8px 12px', cursor: 'pointer' };
+  return <aside aria-label="Analytics settings" style={{position:'fixed', bottom:12, left:12, zIndex:9999, maxWidth:'min(340px, 92vw)', fontSize:14}}>
+    {open ? <div style={{background:'#fff', color:'#14202a', border:'1px solid #888', borderRadius:10, padding:16}}>
+      <p style={{marginBottom:12}}>May we use Google Analytics cookies to see which pages people visit? You can change your choice here anytime.</p>
+      <button type="button" style={button} onClick={() => choose('allow')}>Allow</button>{' '}
+      <button type="button" style={button} onClick={() => choose('deny')}>Decline</button>
+    </div> : <button type="button" style={button} onClick={() => setOpen(true)}>Analytics settings</button>}
+  </aside>;
+}
+
 function MainContent() {
   const { currentPath } = useRouter();
 
@@ -61,6 +106,7 @@ function MainContent() {
             {renderPage()}
           </PageTransition>
         </AnimatePresence>
+      {!loading && <AnalyticsChoice />}
       </main>
       <Footer />
       <WhatsAppButton />
